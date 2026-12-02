@@ -1,4 +1,4 @@
-import { IPTV, parseM3U, group, matches } from './channels.js';
+import { IPTV, parseM3U, group, matches } from './channels.js?v=2';
 
 const $ = id => document.getElementById(id);
 const video = $('video');
@@ -52,6 +52,7 @@ async function load() {
 // No page scrolling: the list shows one screenful of cards at a time, with Previous/Next and PageUp/PageDown.
 let page = 0, offMode = false, offList = [];
 const offline = getJSON('offline.json').catch(() => []); // Kannada channels with no free stream, rebuilt nightly
+offline.then(o => { if (!$('offlineCount').textContent) $('offlineCount').textContent = o.length; });
 
 async function render(keepPage) {
   if (!keepPage) page = 0;
