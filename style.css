@@ -85,18 +85,68 @@ footer a{color:var(--primary);}
 .st.dead{opacity:.55;}
 .st.dead b::after{content:" · ಲಭ್ಯವಿಲ್ಲ";font-weight:400;color:var(--ink-soft);}
 
-/* TV: the player sits above the list and sticks to the top while you browse */
-body{padding-bottom:0;}
-.screen{position:sticky;top:0;z-index:5;background:#000;border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);}
-.screen[hidden]{display:none;}
-.screen video,.screen iframe{display:block;width:100%;aspect-ratio:16/9;max-height:60vh;border:0;background:#000;}
-.screen [hidden]{display:none;}
-.screen-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);}
+
+/* App layout: everything fits the screen, so the page never scrolls; the channel list pages instead (see paint() in app.js). */
+html,body{height:100%;}
+body{padding:0;min-height:0;}
+.app{height:100vh;height:100dvh;display:flex;flex-direction:column;max-width:1280px;margin:0 auto;padding:0 20px;}
+.lattice{position:fixed;top:0;left:0;}
+header.hero{display:flex;align-items:center;gap:14px;padding:14px 0 6px;flex:0 0 auto;}
+.brand{margin:0;}
+.brand-logo{height:40px;}
+.eyebrow{margin-bottom:2px;}
+h1.title{font-size:28px;}
+p.tagline{margin:0 0 0 auto;font-size:15px;text-align:right;}
+nav.tabs{margin-bottom:12px;flex:0 0 auto;}
+nav.tabs button{padding:8px 16px;}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px;}
+.screen{flex:0 0 auto;background:#000;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+.screen[hidden],.screen [hidden]{display:none;}
+.screen video,.screen iframe{display:block;width:100%;aspect-ratio:16/9;max-height:38dvh;border:0;background:#000;}
+.screen-bar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--card);}
 .screen-bar .btn{background:var(--hover);color:var(--ink);}
+.card{flex:1;min-height:0;display:flex;flex-direction:column;padding:14px 16px;}
+.toolbar{flex:0 0 auto;}
+.status{flex:0 0 auto;margin:2px 0 10px;}
+.stations{flex:1;min-height:0;overflow:hidden;grid-auto-rows:66px;align-content:start;}
+.st{height:66px;}
 .st img{object-fit:contain;background:#f1edf6;}
-.offline{margin-top:18px;font-size:13.5px;color:var(--ink-soft);}
-.offline summary{cursor:pointer;font-weight:600;color:var(--ink);}
-.offline ul{columns:2 260px;padding-left:18px;}
-.add{margin:16px 0 0;font-size:14px;}
-.add a{color:var(--primary);font-weight:600;}
-.add span{font-size:12px;color:var(--ink-soft);}
+.st.off{cursor:default;}
+.st.off:hover{border-color:var(--line);background:var(--card);}
+.btn.ghost{background:var(--hover);color:var(--primary);font-size:14px;padding:8px 14px;}
+.btn.ghost[aria-pressed="true"]{background:var(--primary);color:#fff;}
+.btn:disabled{opacity:.4;cursor:default;}
+.btn:focus-visible,nav.tabs button:focus-visible,.fav:focus-visible{outline:2px solid var(--primary);outline-offset:2px;}
+.pager{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:16px;padding-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-soft);}
+footer{flex:0 0 auto;padding:8px 0 10px;font-size:11.5px;}
+
+/* Wide screens: player on the left, channels on the right. */
+@media (min-width:1000px){
+  .stage{flex-direction:row;}
+  .screen{flex:1 1 60%;align-self:flex-start;}
+  .screen video,.screen iframe{max-height:calc(100dvh - 260px);}
+  .card{flex:1 1 40%;}
+  .screen:not([hidden]) ~ .card .stations{grid-template-columns:1fr;}
+}
+/* Phones and short or zoomed windows: drop the extras so the list keeps room. */
+@media (max-width:640px){
+  .app{padding:0 10px;}
+  p.tagline,.eyebrow{display:none;}
+  h1.title{font-size:22px;}
+  .brand-logo{height:32px;}
+  header.hero{padding:10px 0 4px;}
+  nav.tabs{gap:0;margin-bottom:8px;}
+  nav.tabs button{padding:6px 10px;font-size:14px;}
+  .card{padding:10px;}
+  footer{font-size:10.5px;padding:6px 0 8px;}
+}
+@media (max-height:620px){
+  p.tagline,.eyebrow,nav.tabs button .en{display:none;}
+  header.hero{padding:6px 0 2px;}
+  .brand-logo{height:28px;}
+  h1.title{font-size:20px;}
+  .screen video,.screen iframe{max-height:30dvh;}
+}
+/* If the window is too small even for one row of channels, let the page scroll rather than hide anything. */
+body.tight .app{height:auto;min-height:100dvh;}
+body.tight .stations{flex:0 0 auto;height:66px;}

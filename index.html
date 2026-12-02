@@ -20,15 +20,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="app">
 <div class="lattice"></div>
-<div class="wrap">
 
 <header class="hero">
-  <a class="brand" href="https://sanchaya.org" target="_blank" rel="noopener" aria-label="ಸಂಚಯ">
+  <a class="brand" href="https://tv.sanchaya.net/" aria-label="ಟಿವಿ ಸಂಚಯ home">
     <img src="img/sanchaya-logo.png" alt="ಸಂಚಯ logo" class="brand-logo">
   </a>
-  <div class="eyebrow">ಟಿವಿ ಸಂಚಯ · an open TV player by Sanchaya</div>
-  <h1 class="title">ಟಿವಿ <span class="accent">ನೋಡಿ</span></h1>
+  <div>
+    <div class="eyebrow">ಟಿವಿ ಸಂಚಯ · an open TV player by Sanchaya</div>
+    <h1 class="title">ಟಿವಿ <span class="accent">ನೋಡಿ</span></h1>
+  </div>
   <p class="tagline">Free Kannada channels first, then India and the world.</p>
 </header>
 
@@ -39,7 +41,8 @@
   <button data-tab="favs" role="tab">ಮೆಚ್ಚಿನವು<span class="en">Favourites</span></button>
 </nav>
 
-<section class="screen" id="screen" hidden>
+<main class="stage">
+<section class="screen" id="screen" hidden aria-label="Player">
   <video id="video" controls playsinline></video>
   <iframe id="yt" hidden title="YouTube live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
   <div class="screen-bar">
@@ -48,24 +51,24 @@
   </div>
 </section>
 
-<div class="card">
+<section class="card" aria-label="Channels">
   <div class="toolbar">
     <input id="filter" type="search" placeholder="ಹುಡುಕಿ · filter channels (news, music…)" aria-label="Filter channels" autocomplete="off">
     <select id="country" aria-label="Country" hidden></select>
+    <button id="offline" class="btn ghost" aria-pressed="false" hidden>ಲಭ್ಯವಿಲ್ಲ · not online (<span id="offlineCount"></span>)</button>
   </div>
-  <p id="status" class="status" role="status">ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading channels</p>
+  <p id="status" class="status" role="status" aria-live="polite">ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading channels</p>
   <ul id="list" class="stations"></ul>
-  <details id="offline" class="offline" hidden>
-    <summary>ಆನ್‌ಲೈನ್‌ನಲ್ಲಿ ಉಚಿತವಾಗಿ ಲಭ್ಯವಿಲ್ಲ · <span id="offlineCount"></span> Kannada channels not freely available online</summary>
-    <p>These are pay channels, which need a subscription (for example on JioHotstar, ZEE5 or Sun NXT), or channels with no public stream yet. Know a free official stream for one of them? <a href="https://github.com/sanchaya/tvsanchaya/issues/new?template=add-stream.yml" target="_blank" rel="noopener">Add it</a>.</p>
-    <ul id="offlineList"></ul>
-  </details>
-  <p class="add"><a href="https://github.com/sanchaya/tvsanchaya/issues/new?template=add-stream.yml" target="_blank" rel="noopener">＋ ವಾಹಿನಿ ಸೇರಿಸಿ · Add a live stream</a> <span>(needs a free GitHub account; a bot tests it and adds it if it plays)</span></p>
-</div>
+  <div class="pager">
+    <button id="prev" class="btn ghost" aria-label="Previous page">‹ ಹಿಂದೆ</button>
+    <span id="page" aria-hidden="true"></span>
+    <button id="next" class="btn ghost" aria-label="Next page">ಮುಂದೆ ›</button>
+  </div>
+</section>
+</main>
 
+<footer><a href="https://github.com/sanchaya/tvsanchaya/issues/new?template=add-stream.yml" target="_blank" rel="noopener">＋ ವಾಹಿನಿ ಸೇರಿಸಿ · Add a live stream</a> · free-to-air and official streams only · data: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> · <a href="https://radio.sanchaya.net">ರೇಡಿಯೋ ಸಂಚಯ</a> · © <a href="https://sanchaya.org" target="_blank" rel="noopener">ಸಂಚಯ</a> ಮತ್ತು <a href="https://sanchifoundation.org" target="_blank" rel="noopener">ಸಂಚಿ ಫೌಂಡೇಶನ್</a></footer>
 </div>
-
-<footer>ಟಿವಿ ಸಂಚಯ · free-to-air and official streams only · channel data from the open <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> list · sister site <a href="https://radio.sanchaya.net">ರೇಡಿಯೋ ಸಂಚಯ</a> · © <a href="https://sanchaya.org" target="_blank" rel="noopener">ಸಂಚಯ</a> ಮತ್ತು <a href="https://sanchifoundation.org" target="_blank" rel="noopener">ಸಂಚಿ ಫೌಂಡೇಶನ್</a></footer>
 
 <!-- data-cfasync: keep Cloudflare Rocket Loader from rewriting these; it breaks module scripts -->
 <script data-cfasync="false" src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
