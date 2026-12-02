@@ -1,13 +1,68 @@
 [
- {"name": "ಡಿಡಿ ಚಂದನ · DD Chandana", "yt": "UCbdMik2cV8pea1jcWdX_CYA", "logo": "", "v": null},
- {"name": "ಟಿವಿ9 ಕನ್ನಡ · TV9 Kannada", "yt": "UC8dnBi4WUErqYQHZ4PfsLTg", "logo": "", "v": null},
- {"name": "ಏಷ್ಯಾನೆಟ್ ಸುವರ್ಣ ನ್ಯೂಸ್ · Asianet Suvarna News", "yt": "UCjElJyiXmQXnWmceQ1JyKrA", "logo": "", "v": null},
- {"name": "ನ್ಯೂಸ್18 ಕನ್ನಡ · News18 Kannada", "yt": "UCa-vioGhe2btBcZneaPonKA", "logo": "", "v": null},
- {"name": "ಜೀ ಕನ್ನಡ ನ್ಯೂಸ್ · Zee Kannada News", "yt": "UCUSY2EZK7_2_1-wsZVbdzsQ", "logo": "", "v": null},
- {"name": "ಟಿವಿ5 ಕನ್ನಡ · TV5 Kannada", "yt": "UCpzsmNuUEmod64DGgBDPO-Q", "logo": "", "v": null},
- {"name": "ನ್ಯೂಸ್‌ಫಸ್ಟ್ ಕನ್ನಡ · NewsFirst Kannada", "yt": "UCFRlIV1mX-traJb5fd7S3nw", "logo": "", "v": null},
- {"name": "ರಿಪಬ್ಲಿಕ್ ಕನ್ನಡ · Republic Kannada", "yt": "UCJHrhOU9TPxBfyZ4regtDNQ", "logo": "", "v": null},
- {"name": "ಪಬ್ಲಿಕ್ ಟಿವಿ · Public TV", "yt": "UCl-OodciBGZ0k8K8rBZGe4w", "logo": "", "v": null},
- {"name": "ಪವರ್ ಟಿವಿ · Power TV News", "yt": "UC-Yz1K9QH3VQuEL5qzLptJQ", "logo": "", "v": null},
- {"name": "ವಿಸ್ತಾರ ನ್ಯೂಸ್ · Vistara News", "yt": "UChl-MciRVsq6RPyhaIMceOg", "logo": "", "v": null}
+ {
+  "name": "ಡಿಡಿ ಚಂದನ · DD Chandana",
+  "yt": "UCbdMik2cV8pea1jcWdX_CYA",
+  "logo": "https://yt3.googleusercontent.com/zBvFj-AdnB3NRqgJ1bUSSYnSfGXTuCiEkIbF2-MAfRYSGykwgoCzT8FA9k2L75UMUqEbb2SzKg=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ಟಿವಿ9 ಕನ್ನಡ · TV9 Kannada",
+  "yt": "UC8dnBi4WUErqYQHZ4PfsLTg",
+  "logo": "https://yt3.googleusercontent.com/sFPIMlbYl4vQNNOm6OiiQo1V8OV8Cl_E8ZXmTPBs5YhKYxnsLzc6HK2reuqfpbYVxnESYwKhtQ=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ಏಷ್ಯಾನೆಟ್ ಸುವರ್ಣ ನ್ಯೂಸ್ · Asianet Suvarna News",
+  "yt": "UCjElJyiXmQXnWmceQ1JyKrA",
+  "logo": "https://yt3.googleusercontent.com/aecA4keuz7I2s2QBM7ZdB-zMvfDc5Nh3D0-9OvQFhNegQxsOO-eZSqoaqT1zjQsHuRGUm4Oka0o=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ನ್ಯೂಸ್18 ಕನ್ನಡ · News18 Kannada",
+  "yt": "UCa-vioGhe2btBcZneaPonKA",
+  "logo": "https://yt3.googleusercontent.com/lk78XWFfMjRwL4H4R8oiqnZ1Y9b00lo2qbJoRsJItk-jtA9-ENdhtTaKMtNeErVHjP4hxOow_Q=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ಜೀ ಕನ್ನಡ ನ್ಯೂಸ್ · Zee Kannada News",
+  "yt": "UCUSY2EZK7_2_1-wsZVbdzsQ",
+  "logo": "https://yt3.googleusercontent.com/5yuiqCFah3SpfhaxC5aDK8XL7olPHPanqnbxCw7T7_yCldiZh7KWZSegiDLe-LHPlzD3wTTMQWs=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ಟಿವಿ5 ಕನ್ನಡ · TV5 Kannada",
+  "yt": "UCpzsmNuUEmod64DGgBDPO-Q",
+  "logo": "https://yt3.googleusercontent.com/tNIOok9nKglWGOW7xUOdtRrKbHMAH-Es0Xgr1Tou_QS7evgCdIbm1FNl6NspWmpUIBX9Wp9DbA=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ನ್ಯೂಸ್‌ಫಸ್ಟ್ ಕನ್ನಡ · NewsFirst Kannada",
+  "yt": "UCFRlIV1mX-traJb5fd7S3nw",
+  "logo": "https://yt3.googleusercontent.com/VxZz8XhBy5_UoZbsT-ANkEoKMYngV--RDOfQOL1GTFyHatqlWTpwHaB2KlvynwCQHnHjWSxBih4=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ರಿಪಬ್ಲಿಕ್ ಕನ್ನಡ · Republic Kannada",
+  "yt": "UCJHrhOU9TPxBfyZ4regtDNQ",
+  "logo": "https://yt3.googleusercontent.com/pGXiDZPbVexa_MknRgeJmtRTRP1RT2JbAXvFnq3JuowsAEBwnZYpQQhEiql_ehNT3ZaQjDu5=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ಪಬ್ಲಿಕ್ ಟಿವಿ · Public TV",
+  "yt": "UCl-OodciBGZ0k8K8rBZGe4w",
+  "logo": "https://yt3.googleusercontent.com/ZClcKV8qxJLvarRClKHA9PjXDcAsG8gsRJeTkGJV-p_XzJEX0SlLnOK3OswNPPCzd2oLEZsEIQ=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ಪವರ್ ಟಿವಿ · Power TV News",
+  "yt": "UC-Yz1K9QH3VQuEL5qzLptJQ",
+  "logo": "https://yt3.googleusercontent.com/fshZVLRj_xk-1pZ_8YcXQtepkvEb29nsRUgmt083K2suCQucVPzyhCBVPKl04rbe_zoaObYl=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ },
+ {
+  "name": "ವಿಸ್ತಾರ ನ್ಯೂಸ್ · Vistara News",
+  "yt": "UChl-MciRVsq6RPyhaIMceOg",
+  "logo": "https://yt3.googleusercontent.com/I9Lvax4tpR0ic46893-xqXlwAClQ_CFUt-qPSqn5yBCA72MxlpfFUOOXqfYmRChLAUtlWtt7btA=s900-c-k-c0x00ffffff-no-rj",
+  "v": null
+ }
 ]
