@@ -241,6 +241,7 @@ getJSON('https://iptv-org.github.io/api/countries.json').then(cs => {
   $('country').replaceChildren(...opts);
 }).catch(() => {});
 
+$('filter').value = new URLSearchParams(location.search).get('q') || ''; // news.sanchaya.net links here as ?q=TV9 Kannada
 load();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
