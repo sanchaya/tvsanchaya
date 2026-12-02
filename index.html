@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ಟಿವಿ ಸಂಚಯ - Kannada TV Online | TV Sanchaya</title>
+<meta name="description" content="ಟಿವಿ ಸಂಚಯ - watch free Kannada TV channels live online: news, DD Chandana and devotional channels, plus channels from across India and the world. A free, open TV player by Sanchaya.">
+<meta name="author" content="ಸಂಚಯ (Sanchaya)">
+<meta property="og:title" content="ಟಿವಿ ಸಂಚಯ - Kannada TV Online">
+<meta property="og:description" content="Watch free Kannada TV channels live, plus India and the world.">
+<meta property="og:image" content="img/android-chrome-192x192.png">
+<meta property="og:locale" content="kn_IN">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6a3aa0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Kannada:wght@600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="lattice"></div>
+<div class="wrap">
+
+<header class="hero">
+  <a class="brand" href="https://sanchaya.org" target="_blank" rel="noopener" aria-label="ಸಂಚಯ">
+    <img src="img/sanchaya-logo.png" alt="ಸಂಚಯ logo" class="brand-logo">
+  </a>
+  <div class="eyebrow">ಟಿವಿ ಸಂಚಯ · an open TV player by Sanchaya</div>
+  <h1 class="title">ಟಿವಿ <span class="accent">ನೋಡಿ</span></h1>
+  <p class="tagline">Free Kannada channels first, then India and the world.</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="active" data-tab="kannada" role="tab">ಕನ್ನಡ<span class="en">Kannada</span></button>
+  <button data-tab="india" role="tab">ಭಾರತ<span class="en">India</span></button>
+  <button data-tab="world" role="tab">ಜಗತ್ತು<span class="en">World</span></button>
+  <button data-tab="favs" role="tab">ಮೆಚ್ಚಿನವು<span class="en">Favourites</span></button>
+</nav>
+
+<section class="screen" id="screen" hidden>
+  <video id="video" controls playsinline></video>
+  <iframe id="yt" hidden title="YouTube live" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <div class="screen-bar">
+    <div class="p-meta"><b id="pName"></b><span id="pInfo"></span></div>
+    <button id="pClose" class="btn" aria-label="Close player">✕</button>
+  </div>
+</section>
+
+<div class="card">
+  <div class="toolbar">
+    <input id="filter" type="search" placeholder="ಹುಡುಕಿ · filter channels (news, music…)" aria-label="Filter channels" autocomplete="off">
+    <select id="country" aria-label="Country" hidden></select>
+  </div>
+  <p id="status" class="status" role="status">ಲೋಡ್ ಆಗುತ್ತಿದೆ… loading channels</p>
+  <ul id="list" class="stations"></ul>
+</div>
+
+</div>
+
+<footer>ಟಿವಿ ಸಂಚಯ · free-to-air and official streams only · channel data from the open <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a> list · sister site <a href="https://radio.sanchaya.net">ರೇಡಿಯೋ ಸಂಚಯ</a> · © <a href="https://sanchaya.org" target="_blank" rel="noopener">ಸಂಚಯ</a> ಮತ್ತು <a href="https://sanchifoundation.org" target="_blank" rel="noopener">ಸಂಚಿ ಫೌಂಡೇಶನ್</a></footer>
+
+<!-- data-cfasync: keep Cloudflare Rocket Loader from rewriting these; it breaks module scripts -->
+<script data-cfasync="false" src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js" defer></script>
+<script data-cfasync="false" src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+/* Layout and type follow typekannada.sanchaya.net; colours follow the Sanchaya logo gradient. */
+:root{
+  --primary:#6a3aa0;
+  --primary-2:#4b3c9e;
+  --primary-grad:linear-gradient(135deg,#b0327e 0%,#4b3c9e 100%);
+  --ink:#1a1a2e;
+  --ink-soft:#4a4a68;
+  --bg:#f8f9fa;
+  --card:#ffffff;
+  --line:#e0e0e0;
+  --hover:rgba(106,58,160,0.08);
+  --shadow:0 4px 20px rgba(0,0,0,0.08);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:
+    radial-gradient(1100px 500px at 100% -10%, rgba(106,58,160,0.08), transparent 60%),
+    radial-gradient(800px 500px at 0% 0%, rgba(176,50,126,0.05), transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans Kannada','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:90px;
+}
+.lattice{height:4px;width:100%;background:var(--primary-grad);}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 40px;}
+header.hero{padding:22px 0 20px;}
+.brand{display:inline-block;margin-bottom:6px;}
+.brand-logo{height:48px;width:auto;display:block;}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--primary-2);display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.eyebrow::before{content:'';width:22px;height:1px;background:var(--primary);display:inline-block;}
+h1.title{font-family:'Noto Serif Kannada','Fraunces',serif;font-weight:700;font-size:42px;line-height:1.1;margin:0;}
+h1.title .accent{color:var(--primary);}
+p.tagline{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:17px;margin:8px 0 0;}
+
+nav.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap;}
+nav.tabs button{
+  font-family:'Noto Sans Kannada','Inter',sans-serif;font-weight:600;font-size:15px;
+  background:none;border:none;padding:12px 18px;cursor:pointer;color:var(--ink-soft);
+  border-bottom:3px solid transparent;margin-bottom:-1px;
+}
+nav.tabs button .en{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:11px;letter-spacing:.03em;opacity:.65;margin-top:2px;}
+nav.tabs button:hover{color:var(--primary);background:var(--hover);}
+nav.tabs button.active{color:var(--primary);border-bottom-color:var(--primary);}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.toolbar input,.toolbar select{
+  font:inherit;font-size:14px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);
+}
+.toolbar input{flex:1 1 220px;}
+.toolbar input:focus,.toolbar select:focus{outline:none;border-color:var(--primary);}
+.status{font-size:12.5px;color:var(--ink-soft);margin:4px 0 12px;font-family:'JetBrains Mono',monospace;}
+
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;}
+.st{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card);}
+.st:hover,.st:focus-visible{border-color:var(--primary);background:var(--hover);outline:none;}
+.st.playing{border-color:var(--primary);box-shadow:0 0 0 2px rgba(106,58,160,.25);}
+.st img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--primary-grad);flex:0 0 auto;}
+.st .meta{min-width:0;flex:1;}
+.st b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.st span{display:block;font-size:12px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fav{background:none;border:none;font-size:20px;cursor:pointer;color:#bbb;padding:4px;}
+.fav.on{color:#b0327e;}
+
+.btn{border:none;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px;}
+.btn.primary{background:var(--primary-grad);color:#fff;min-width:52px;}
+.p-meta{flex:1;min-width:0;}
+.p-meta b,.p-meta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.p-meta span{font-size:12px;color:var(--ink-soft);}
+
+footer{text-align:center;padding:10px 16px 20px;font-size:12px;color:var(--ink-soft);font-family:'JetBrains Mono',monospace;}
+footer a{color:var(--primary);}
+
+@media (max-width:640px){
+  .wrap{padding:0 16px 30px;}
+  h1.title{font-size:32px;}
+  nav.tabs button{padding:10px 12px;}
+  }
+.st.dead{opacity:.55;}
+.st.dead b::after{content:" · ಲಭ್ಯವಿಲ್ಲ";font-weight:400;color:var(--ink-soft);}
+
+@media (max-width:640px){
+/* TV: the player sits above the list and sticks to the top while you browse */
+body{padding-bottom:0;}
+.screen{position:sticky;top:0;z-index:5;background:#000;border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);}
+.screen[hidden]{display:none;}
+.screen video,.screen iframe{display:block;width:100%;aspect-ratio:16/9;max-height:60vh;border:0;background:#000;}
+.screen [hidden]{display:none;}
+.screen-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--card);}
+.screen-bar .btn{background:var(--hover);color:var(--ink);}
+.st img{object-fit:contain;background:#f1edf6;}

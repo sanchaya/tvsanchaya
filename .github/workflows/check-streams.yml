@@ -1,0 +1,24 @@
+name: Daily stream check
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-streams.mjs
+      - run: node scripts/refresh-youtube.mjs
+      - name: Commit stream lists if they changed
+        run: |
+          git diff --quiet dead.json youtube.json && exit 0
+          git config user.name "Om"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -m "Daily stream check: update dead.json and YouTube live ids" dead.json youtube.json
+          git push
