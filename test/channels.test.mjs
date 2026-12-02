@@ -46,3 +46,31 @@ assert.equal(parseLive(can + '"isLiveNow":true "playableInEmbed":false'), null, 
 assert.equal(parseLive('<link rel="canonical" href="https://www.youtube.com/channel/UCx">'), null, 'channel not live');
 assert.equal(ogImage('<meta property="og:image" content="https://yt3/x.jpg">'), 'https://yt3/x.jpg');
 console.log('ok youtube');
+
+import { parseIssue, validate } from '../scripts/add-stream.mjs';
+const body = '### Channel name\n\nNamma <script>TV\n\n### Stream URL\n\nhttps://x.com/live/index.m3u8\n\n### Language\n\nKannada\n\n### Country code\n\nin\n\n### Logo URL (optional)\n\n_No response_';
+const f = parseIssue(body);
+assert.deepEqual(f, { name: 'Namma <script>TV', url: 'https://x.com/live/index.m3u8', language: 'Kannada', country: 'in', logo: '' });
+const v = validate(f);
+assert.equal(v.name, 'Namma scriptTV', 'angle brackets stripped');
+assert.equal(v.country, 'IN');
+assert.equal(v.yt, false);
+assert.ok(validate({ ...f, url: 'http://x.com/a.m3u8' }).error, 'http rejected');
+assert.ok(validate({ ...f, url: 'javascript:alert(1)//.m3u8' }).error, 'javascript: rejected');
+assert.ok(validate({ ...f, url: 'https://x.com/a.mp4' }).error, 'non-HLS rejected');
+assert.ok(validate({ ...f, url: 'https://u:p@x.com/a.m3u8' }).error, 'credentials rejected');
+assert.ok(validate({ ...f, name: 'Zee Kannada' }).error, 'paid rejected');
+assert.ok(validate({ ...f, language: 'Klingon' }).error);
+assert.ok(validate({ ...f, logo: 'data:image/png;base64,xx' }).error);
+assert.equal(validate({ ...f, url: 'https://www.youtube.com/@tv9kannada' }).yt, true);
+assert.ok(validate({ ...f, url: 'https://www.youtube.com/watch?v=abc' }).error, 'only channel pages for YouTube');
+console.log('ok submissions');
+
+import { offlineList } from '../scripts/offline.mjs';
+const off = offlineList(
+  [{ channel: 'A', languages: ['kan'] }, { channel: 'B', languages: ['kan'] }, { channel: 'C', languages: ['kan'] }, { channel: 'D', languages: ['hin'] }, { channel: 'E', languages: ['kan'] }],
+  [{ id: 'A', name: 'Free TV' }, { id: 'B', name: 'Colors Kannada' }, { id: 'C', name: 'No Stream' }, { id: 'D', name: 'Hindi' }, { id: 'E', name: 'Gone', closed: '2020-01-01' }],
+  [{ channel: 'A', url: 'https://a' }, { channel: 'B', url: 'https://b' }, { channel: 'C', url: 'http://c' }],
+);
+assert.deepEqual(off.map(o => [o.name, o.reason]), [['No Stream', 'none'], ['Colors Kannada', 'paid']]);
+console.log('ok offline');

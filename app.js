@@ -11,10 +11,17 @@ const playlist = async path => group(parseM3U(await getText(`${IPTV}/${path}`)),
 // Official YouTube live streams of Kannada channels, hand-picked in youtube.json; `v` (today's live video) is refreshed daily.
 const youtube = () => getJSON('youtube.json').then(ys => ys.filter(y => y.v).map(y => ({ ...y, id: 'yt:' + y.yt, group: 'YouTube live' }))).catch(() => []);
 
+// Streams people submitted through the GitHub issue form (tested by .github/workflows/add-stream.yml).
+const community = keep => Promise.all([getJSON('community.json').catch(() => []), dead])
+  .then(([cs, d]) => cs.filter(c => keep(c) && !d.includes(c.url)).map(c => ({ id: 'c:' + c.url, name: c.name, logo: c.logo, group: `${c.language} · community`, urls: [c.url] })));
+
 const sources = {
-  kannada: async () => [...await youtube(), ...await playlist('languages/kan.m3u')],
-  india: () => playlist('countries/in.m3u'),
-  world: () => playlist($('country').value ? `countries/${$('country').value}.m3u` : 'categories/news.m3u'),
+  kannada: async () => [...await youtube(), ...await community(c => c.language === 'Kannada'), ...await playlist('languages/kan.m3u')],
+  india: async () => [...await community(c => c.country === 'IN'), ...await playlist('countries/in.m3u')],
+  world: async () => {
+    const cc = $('country').value;
+    return [...(cc ? await community(c => c.country === cc.toUpperCase()) : []), ...await playlist(cc ? `countries/${cc}.m3u` : 'categories/news.m3u')];
+  },
 };
 
 let tab = 'kannada', channels = [], shown = [], current = null, hls = null, attempt = 0, stallTimer;
@@ -49,6 +56,23 @@ function render() {
     ? 'No favourites yet. Tap ♥ on any channel to save it here.'
     : `${shown.length} ವಾಹಿನಿಗಳು · ${shown.length} channels`;
   $('list').replaceChildren(...shown.map(item));
+  showOffline();
+}
+
+// Kannada channels with no free stream (offline.json, rebuilt nightly), minus any that are on air here after all.
+const offline = getJSON('offline.json').catch(() => []);
+async function showOffline() {
+  const box = $('offline');
+  box.hidden = tab !== 'kannada';
+  if (box.hidden) return;
+  const live = channels.map(c => c.name.toLowerCase());
+  const list = (await offline).filter(o => !live.some(n => n.includes(o.name.toLowerCase())));
+  $('offlineCount').textContent = list.length;
+  $('offlineList').replaceChildren(...list.map(o => {
+    const li = document.createElement('li');
+    li.textContent = `${o.name} · ${o.reason === 'paid' ? 'ಪಾವತಿ ವಾಹಿನಿ · pay channel' : 'ಉಚಿತ ಸ್ಟ್ರೀಮ್ ಇಲ್ಲ · no free stream'}`;
+    return li;
+  }));
 }
 
 function item(c) {

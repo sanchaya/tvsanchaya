@@ -1,7 +1,7 @@
-// Daily stream check: writes dead.json with Kannada and India stream URLs that cannot play in a browser.
+// Daily stream check: writes dead.json with Kannada, India and community-submitted stream URLs that cannot play in a browser.
 // Only definite failures count (gone, or no CORS header so hls.js cannot read it). Timeouts and 403s are
 // left alone, because the GitHub runner sits outside India and many streams are geo-blocked there.
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { IPTV, parseM3U } from '../channels.js';
 
 export async function check(url, fetchFn = fetch) {
@@ -21,7 +21,8 @@ export async function check(url, fetchFn = fetch) {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const lists = await Promise.all(['languages/kan.m3u', 'countries/in.m3u'].map(p => fetch(`${IPTV}/${p}`).then(r => r.text())));
-  const urls = [...new Set(lists.flatMap(parseM3U).map(e => e.url))];
+  const community = JSON.parse(await readFile('community.json', 'utf8')).map(c => c.url);
+  const urls = [...new Set([...lists.flatMap(parseM3U).map(e => e.url), ...community])];
   const dead = [];
   for (let i = 0; i < urls.length; i += 20) { // 20 at a time, to be gentle on small hosts
     const batch = urls.slice(i, i + 20);

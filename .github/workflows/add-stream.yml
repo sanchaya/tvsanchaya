@@ -1,0 +1,37 @@
+name: Add a submitted stream
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+concurrency: submissions # one at a time, so two submissions never race on the same file
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'stream-submission') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate and test the stream
+        id: test
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }} # untrusted: only ever read from the environment
+        run: node scripts/add-stream.mjs && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
+      - name: Commit the new stream
+        if: steps.test.outputs.ok == 'true'
+        run: |
+          git diff --quiet community.json youtube.json && exit 0
+          git config user.name "Om"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -m "Add submitted stream (#${{ github.event.issue.number }})" community.json youtube.json
+          git pull --rebase && git push
+      - name: Reply on the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+          if [ "${{ steps.test.outputs.ok }}" = true ]; then gh issue close "$N" --repo "$GITHUB_REPOSITORY"; fi

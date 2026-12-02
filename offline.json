@@ -1,0 +1,252 @@
+[
+ {
+  "name": "Ashwaveega News 24x7",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Bhakthi Siri",
+  "reason": "none",
+  "group": "religious"
+ },
+ {
+  "name": "Btv News",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Chintu TV",
+  "reason": "none",
+  "group": "animation, kids"
+ },
+ {
+  "name": "Daijiworld TV",
+  "reason": "none",
+  "group": "general"
+ },
+ {
+  "name": "ETV Bal Bharat",
+  "reason": "none",
+  "group": "kids"
+ },
+ {
+  "name": "ETV Bal Bharat Kannada",
+  "reason": "none",
+  "group": "kids"
+ },
+ {
+  "name": "Freedom TV News",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Janasri News",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Janataa TV Kannada",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Kannada Cinema",
+  "reason": "none",
+  "group": "movies"
+ },
+ {
+  "name": "Kannada Cinema Club",
+  "reason": "none",
+  "group": "movies"
+ },
+ {
+  "name": "Kannada Manaranjane",
+  "reason": "none",
+  "group": "music"
+ },
+ {
+  "name": "Kannada Retro Cinema",
+  "reason": "none",
+  "group": "movies"
+ },
+ {
+  "name": "Kasthuri News 24",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Kutadri TV",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Naaptol Kannada",
+  "reason": "none",
+  "group": "shop"
+ },
+ {
+  "name": "Nakshatra Digital TV",
+  "reason": "none",
+  "group": "entertainment"
+ },
+ {
+  "name": "Namma TV",
+  "reason": "none",
+  "group": "entertainment"
+ },
+ {
+  "name": "News18 Kannada",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Prajaa TV Kannada",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Rajyoga TV Kannada",
+  "reason": "none",
+  "group": "religious"
+ },
+ {
+  "name": "Sampoorna News 24x7",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Sonic",
+  "reason": "none",
+  "group": "kids"
+ },
+ {
+  "name": "Suddigara",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Vistara News",
+  "reason": "none",
+  "group": "news"
+ },
+ {
+  "name": "Cartoon Network",
+  "reason": "paid",
+  "group": "animation, kids"
+ },
+ {
+  "name": "Cartoon Network HD+",
+  "reason": "paid",
+  "group": "animation, kids"
+ },
+ {
+  "name": "Colors Kannada",
+  "reason": "paid",
+  "group": "entertainment"
+ },
+ {
+  "name": "Colors Kannada Cinema",
+  "reason": "paid",
+  "group": "movies"
+ },
+ {
+  "name": "Colors Super",
+  "reason": "paid",
+  "group": "entertainment"
+ },
+ {
+  "name": "Discovery Channel",
+  "reason": "paid",
+  "group": "entertainment"
+ },
+ {
+  "name": "National Geographic",
+  "reason": "paid",
+  "group": "documentary"
+ },
+ {
+  "name": "National Geographic Wild",
+  "reason": "paid",
+  "group": "documentary"
+ },
+ {
+  "name": "Nick HD+",
+  "reason": "paid",
+  "group": "kids"
+ },
+ {
+  "name": "Nickelodeon",
+  "reason": "paid",
+  "group": "kids"
+ },
+ {
+  "name": "Pogo",
+  "reason": "paid",
+  "group": "animation, kids"
+ },
+ {
+  "name": "Sony Sports Ten 4",
+  "reason": "paid",
+  "group": "sports"
+ },
+ {
+  "name": "Sony Yay!",
+  "reason": "paid",
+  "group": "animation, kids"
+ },
+ {
+  "name": "Star Sports 1",
+  "reason": "paid",
+  "group": "sports"
+ },
+ {
+  "name": "Star Sports 1 Kannada",
+  "reason": "paid",
+  "group": "sports"
+ },
+ {
+  "name": "Star Sports 2 Kannada",
+  "reason": "paid",
+  "group": "sports"
+ },
+ {
+  "name": "Star Suvarna",
+  "reason": "paid",
+  "group": "entertainment"
+ },
+ {
+  "name": "Star Suvarna Plus",
+  "reason": "paid",
+  "group": "movies"
+ },
+ {
+  "name": "Sun Udaya",
+  "reason": "paid",
+  "group": "entertainment"
+ },
+ {
+  "name": "Sun Udaya Comedy",
+  "reason": "paid",
+  "group": "comedy"
+ },
+ {
+  "name": "Sun Udaya Movies",
+  "reason": "paid",
+  "group": "movies"
+ },
+ {
+  "name": "Sun Udaya Music",
+  "reason": "paid",
+  "group": "music"
+ },
+ {
+  "name": "Zee Kannada",
+  "reason": "paid",
+  "group": "entertainment"
+ },
+ {
+  "name": "Zee Power",
+  "reason": "paid",
+  "group": "entertainment"
+ }
+]

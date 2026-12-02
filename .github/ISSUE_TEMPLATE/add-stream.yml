@@ -1,0 +1,45 @@
+name: Add a live stream
+description: Suggest a free live TV stream. A bot tests it and adds it to tv.sanchaya.net if it plays.
+title: "Add stream: "
+labels: ["stream-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only free-to-air or official streams, please. Pay channels (Colors, Zee entertainment, Star, Sun, Sony…) are not accepted.
+        A bot checks the stream within a few minutes and replies here.
+  - type: input
+    id: name
+    attributes:
+      label: Channel name
+      placeholder: "ಟಿವಿ9 ಕನ್ನಡ · TV9 Kannada"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Stream URL
+      description: An HTTPS HLS link ending in .m3u8, or the channel's official YouTube page (https://www.youtube.com/@handle or /channel/UC…).
+      placeholder: https://example.com/live/index.m3u8
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [Kannada, English, Hindi, Tamil, Telugu, Malayalam, Marathi, Konkani, Tulu, Other]
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country code
+      description: Two letters, e.g. IN
+      value: IN
+    validations:
+      required: true
+  - type: input
+    id: logo
+    attributes:
+      label: Logo URL (optional)
+      description: An HTTPS image link.

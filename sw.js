@@ -1,7 +1,7 @@
 // Makes the site installable and lets the page shell open offline.
 // Network first, so a new deploy shows up on the next load; the cache is only a fallback.
 const CACHE = 'tvsanchaya-v1';
-const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'channels.js', 'youtube.json', 'img/sanchaya-logo.png'];
+const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'channels.js', 'youtube.json', 'community.json', 'offline.json', 'img/sanchaya-logo.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(clients.claim()));
