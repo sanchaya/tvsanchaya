@@ -1,0 +1,25 @@
+name: Refresh YouTube live ids
+on:
+  schedule:
+    - cron: '15 */4 * * *' # live videos restart now and then; 6 runs x 11 channels x 100 units stays under the 10k daily API quota
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/refresh-youtube.mjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      - name: Commit youtube.json if it changed
+        run: |
+          git diff --quiet youtube.json && exit 0
+          git config user.name "Om"
+          git config user.email "115216+omshivaprakash@users.noreply.github.com"
+          git commit -m "Refresh YouTube live ids" youtube.json
+          git pull --rebase && git push

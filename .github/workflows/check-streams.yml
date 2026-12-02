@@ -14,14 +14,11 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-streams.mjs
-      - run: node scripts/refresh-youtube.mjs
-        env:
-          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - run: node scripts/offline.mjs
       - name: Commit stream lists if they changed
         run: |
-          git diff --quiet dead.json youtube.json offline.json && exit 0
+          git diff --quiet dead.json offline.json && exit 0
           git config user.name "Om"
           git config user.email "115216+omshivaprakash@users.noreply.github.com"
-          git commit -m "Daily stream check: update dead streams, YouTube live ids and offline list" dead.json youtube.json offline.json
+          git commit -m "Daily stream check: update dead streams and offline list" dead.json offline.json
           git push
