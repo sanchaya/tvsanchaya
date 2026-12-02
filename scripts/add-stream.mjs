@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { isPaid } from '../channels.js';
 import { check } from './check-streams.mjs';
-import { parseLive, page } from './refresh-youtube.mjs';
+import { page } from './refresh-youtube.mjs';
 
 // Issue forms render as "### Label\n\nvalue" blocks.
 export function parseIssue(body) {
@@ -44,17 +44,23 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (e.error) await reply(`❌ ${e.error}\n\nEdit the issue to fix it and the check runs again.`, false);
 
   if (e.yt) {
-    let html;
-    try { html = await page(e.url); } catch { await reply('❌ Could not open that YouTube page.', false); }
-    const id = /"externalId":"(UC[\w-]{22})"/.exec(html)?.[1];
+    // GitHub runners get YouTube's bot check, so resolve the id from the URL itself or through the Data API.
+    let id = /\/channel\/(UC[\w-]{22})/.exec(e.url)?.[1];
+    try {
+      if (!id && process.env.YT_API_KEY) {
+        const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=id&forHandle=${encodeURIComponent(e.url.replace(/\/$/, '').split('/').pop())}&key=${process.env.YT_API_KEY}`);
+        id = (await r.json()).items?.[0]?.id;
+      }
+      if (!/^UC[\w-]{22}$/.test(id || '')) id = undefined;
+      id ||= /"externalId":"(UC[\w-]{22})"/.exec(await page(e.url))?.[1];
+    } catch { /* falls through to the reply below */ }
     if (!id) await reply('❌ Could not find a YouTube channel at that link.', false);
     const ys = JSON.parse(await readFile('youtube.json', 'utf8'));
     if (ys.some(y => y.yt === id)) await reply('ℹ️ That YouTube channel is already listed. Thank you!', true);
-    let v = null;
-    try { v = parseLive(await page(`https://www.youtube.com/channel/${id}/live`)); } catch { /* checked again nightly */ }
+    const v = null; // the nightly job looks up the live video
     ys.push({ name: e.name, yt: id, logo: e.logo, v });
     await writeFile('youtube.json', JSON.stringify(ys, null, 1) + '\n');
-    await reply(`✅ Added the YouTube channel. ${v ? 'It is live now and shows on the site within a few minutes.' : 'It is not live right now; it appears on the site whenever the nightly check finds it live.'}`, true);
+    await reply('✅ Added the YouTube channel. It shows on the site after the nightly check finds it live.', true);
   }
 
   const cs = JSON.parse(await readFile('community.json', 'utf8').catch(() => '[]'));

@@ -19,6 +19,7 @@ jobs:
         id: test
         env:
           ISSUE_BODY: ${{ github.event.issue.body }} # untrusted: only ever read from the environment
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
         run: node scripts/add-stream.mjs && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
       - name: Commit the new stream
         if: steps.test.outputs.ok == 'true'
