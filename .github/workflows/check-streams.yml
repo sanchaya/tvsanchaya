@@ -15,6 +15,8 @@ jobs:
           node-version: 22
       - run: node scripts/check-streams.mjs
       - run: node scripts/refresh-youtube.mjs
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
       - run: node scripts/offline.mjs
       - name: Commit stream lists if they changed
         run: |

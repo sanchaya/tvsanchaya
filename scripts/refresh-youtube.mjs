@@ -12,14 +12,19 @@ export function parseLive(html) {
   // GitHub runners get YouTube's "confirm you're not a bot" page, which still carries the live video's details.
   return /"videoDetails":\{"videoId":"([\w-]{11})"[^}]*"isLive":true/.exec(html)?.[1] || null;
 }
+// YouTube shows GitHub runners a bot check, so with a key (repo secret YT_API_KEY) ask the Data API instead (100 quota units a call).
+async function apiLive(channel) {
+  const r = await fetch(`https://www.googleapis.com/youtube/v3/search?part=id&channelId=${channel}&eventType=live&type=video&videoEmbeddable=true&maxResults=1&key=${process.env.YT_API_KEY}`);
+  if (!r.ok) throw new Error(`API ${r.status}`);
+  return (await r.json()).items?.[0]?.id?.videoId || null;
+}
 export const ogImage = html => /<meta property="og:image" content="(https:[^"]+)"/.exec(html)?.[1] || '';
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const ys = JSON.parse(await readFile('youtube.json', 'utf8'));
   for (const y of ys) {
     try {
-      const html = await page(`https://www.youtube.com/channel/${y.yt}/live`);
-      y.v = parseLive(html);
+      y.v = process.env.YT_API_KEY ? await apiLive(y.yt) : parseLive(await page(`https://www.youtube.com/channel/${y.yt}/live`));
       if (!y.logo) y.logo = ogImage(await page(`https://www.youtube.com/channel/${y.yt}`));
       console.log(y.v ? 'live' : 'off ', y.name);
     } catch (e) { console.log('fail', y.name, e.message); }
