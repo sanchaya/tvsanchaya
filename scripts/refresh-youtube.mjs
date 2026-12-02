@@ -15,7 +15,9 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const ys = JSON.parse(await readFile('youtube.json', 'utf8'));
   for (const y of ys) {
     try {
-      y.v = parseLive(await page(`https://www.youtube.com/channel/${y.yt}/live`));
+      const html = await page(`https://www.youtube.com/channel/${y.yt}/live`);
+      y.v = parseLive(html);
+      if (!y.v) console.log('  why:', /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1], html.includes('"isLiveNow":true'), html.includes('playableInEmbed'), html.length, /<title>([^<]*)/.exec(html)?.[1]);
       if (!y.logo) y.logo = ogImage(await page(`https://www.youtube.com/channel/${y.yt}`));
       console.log(y.v ? 'live' : 'off ', y.name);
     } catch (e) { console.log('fail', y.name, e.message); }
