@@ -3,7 +3,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
-export const page = url => fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en' } }).then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
+export const page = url => fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en', Cookie: 'SOCS=CAI; CONSENT=YES+1' } }).then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
 
 export function parseLive(html) {
   const v = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(html)?.[1];
@@ -17,7 +17,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try {
       const html = await page(`https://www.youtube.com/channel/${y.yt}/live`);
       y.v = parseLive(html);
-      if (!y.v) console.log('  why:', /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1], html.includes('"isLiveNow":true'), html.includes('playableInEmbed'), html.length, /<title>([^<]*)/.exec(html)?.[1]);
+      if (!y.v) console.log('  why:', /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1], html.includes('"isLiveNow":true'), html.includes('playableInEmbed'), html.length, /<title>([^<]*)/.exec(html)?.[1], ['consent', 'not a bot', 'LOGIN_REQUIRED', 'isLive', 'videoId'].map(k => k + '=' + html.includes(k)).join(' '));
       if (!y.logo) y.logo = ogImage(await page(`https://www.youtube.com/channel/${y.yt}`));
       console.log(y.v ? 'live' : 'off ', y.name);
     } catch (e) { console.log('fail', y.name, e.message); }
