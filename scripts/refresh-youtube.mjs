@@ -20,7 +20,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     try {
       const html = await page(`https://www.youtube.com/channel/${y.yt}/live`);
       y.v = parseLive(html);
-      if (!y.v) console.log('  why:', /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1], html.includes('"isLiveNow":true'), html.includes('playableInEmbed'), html.length, /<title>([^<]*)/.exec(html)?.[1], ['consent', 'not a bot', 'LOGIN_REQUIRED', 'isLive', 'videoId'].map(k => k + '=' + html.includes(k)).join(' '));
       if (!y.logo) y.logo = ogImage(await page(`https://www.youtube.com/channel/${y.yt}`));
       console.log(y.v ? 'live' : 'off ', y.name);
     } catch (e) { console.log('fail', y.name, e.message); }
