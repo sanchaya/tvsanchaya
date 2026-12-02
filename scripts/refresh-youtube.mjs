@@ -6,8 +6,11 @@ const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (
 export const page = url => fetch(url, { headers: { 'User-Agent': UA, 'Accept-Language': 'en', Cookie: 'SOCS=CAI; CONSENT=YES+1' } }).then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))));
 
 export function parseLive(html) {
+  if (html.includes('"playableInEmbed":false')) return null;
   const v = /<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})"/.exec(html)?.[1];
-  return v && html.includes('"isLiveNow":true') && !html.includes('"playableInEmbed":false') ? v : null;
+  if (v && html.includes('"isLiveNow":true')) return v;
+  // GitHub runners get YouTube's "confirm you're not a bot" page, which still carries the live video's details.
+  return /"videoDetails":\{"videoId":"([\w-]{11})"[^}]*"isLive":true/.exec(html)?.[1] || null;
 }
 export const ogImage = html => /<meta property="og:image" content="(https:[^"]+)"/.exec(html)?.[1] || '';
 

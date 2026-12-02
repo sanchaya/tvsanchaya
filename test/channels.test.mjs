@@ -74,3 +74,6 @@ const off = offlineList(
 );
 assert.deepEqual(off.map(o => [o.name, o.reason]), [['No Stream', 'none'], ['Colors Kannada', 'paid']]);
 console.log('ok offline');
+assert.equal(parseLive('"playabilityStatus":{"status":"LOGIN_REQUIRED"},"videoDetails":{"videoId":"abcdefghijk","title":"Live","isLive":true,"isLiveContent":true}'), 'abcdefghijk', 'bot-check page still gives the live id');
+assert.equal(parseLive('"videoDetails":{"videoId":"abcdefghijk","isLiveContent":true}'), null, 'past live stream is not live');
+console.log('ok youtube bot page');
