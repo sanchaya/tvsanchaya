@@ -85,7 +85,6 @@ footer a{color:var(--primary);}
 .st.dead{opacity:.55;}
 .st.dead b::after{content:" · ಲಭ್ಯವಿಲ್ಲ";font-weight:400;color:var(--ink-soft);}
 
-@media (max-width:640px){
 /* TV: the player sits above the list and sticks to the top while you browse */
 body{padding-bottom:0;}
 .screen{position:sticky;top:0;z-index:5;background:#000;border-radius:16px;overflow:hidden;margin-bottom:18px;box-shadow:var(--shadow);}
