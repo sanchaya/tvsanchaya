@@ -1,5 +1,7 @@
 # ಟಿವಿ ಸಂಚಯ · TV Sanchaya
 
+[![TV Sanchaya](img/og.png)](https://tv.sanchaya.net)
+
 A simple, static live-TV player for free Kannada channels first, then India and the world. Live at https://tv.sanchaya.net (GitHub Pages; no backend). Sister site of [ರೇಡಿಯೋ ಸಂಚಯ](https://radio.sanchaya.net).
 
 - **ಕನ್ನಡ** – Kannada channels: news, DD Chandana, devotional, music, plus official YouTube live streams
